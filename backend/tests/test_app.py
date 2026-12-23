@@ -53,6 +53,28 @@ def test_negated_fee_is_not_a_warning(text):
     assert "upfront_payment" not in codes(text)
 
 
+@pytest.mark.parametrize("text", [
+    "To confirm your enrolment, an internship fee of Rs. 1570 must be paid within 48 hours.",
+    "A one-time enrolment fee of ₹1,570 is applicable to confirm your internship.",
+    "A confirmation fee of Rs 886 is required to issue your offer letter.",
+    "Certificate charges of INR 499 are payable before the internship starts.",
+    "The offer letter fee is Rs 1,200.",
+    "Course access requires a fee of ₹2,999 for LMS login.",
+])
+def test_internship_fee_wording(text):
+    assert "upfront_payment" in codes(text)
+
+
+@pytest.mark.parametrize("text", [
+    "We never charge an internship fee of any kind.",
+    "There is no enrolment fee. Stipend 15,000 a month.",
+    "Internship for final-year students, stipend 15,000 a month. Certificate on completion.",
+    "Work with banks on deposit and refund flows.",
+])
+def test_internship_fee_wording_no_false_alarm(text):
+    assert "upfront_payment" not in codes(text)
+
+
 def test_brand_mismatch():
     assert "brand_mismatch" in codes("Write to jobs@quick-hire.xyz", "Infosys")
     assert "brand_mismatch" not in codes("Write to jobs@infosys.com", "Infosys")

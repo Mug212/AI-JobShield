@@ -24,7 +24,10 @@ FEE_WORD = r"(?:fees?|charges?|deposit|payment|amount)"
 RULES = [
     Rule("upfront_payment", "Asks you to pay before you start", 0.72, rx(
         rf"(?:registration|training|processing|security|joining|onboarding|application|verification|document(?:ation)?|"
-        rf"laptop|kit|refundable|id.?card|uniform)\s+(?:\w+\s+){{0,2}}{FEE_WORD}"
+        rf"laptop|kit|refundable|id.?card|uniform|internship|enrol(?:l?ment)?|enroll(?:ment)?|confirmation|"
+        rf"certificat(?:e|ion)|offer.?letter|admission|activation|lms)\s+(?:\w+\s+){{0,2}}{FEE_WORD}"
+        # "a fee of ₹1,570", "charges: Rs 886" - the amount comes after the fee word
+        rf"|(?:fees?|charges?|deposit)\s*(?:\(|of|is|:|=|amounting to)?\s*(?:only\s+)?{MONEY}"
         rf"|(?:pay|deposit|transfer|send)\s+(?:\w+\s+){{0,4}}{MONEY}"
         rf"|{MONEY}\s+(?:\w+\s+){{0,2}}(?:refundable|registration|deposit|fees?)"),
         "Real employers pay you. A fee for training, a laptop or registration is the most common job-scam pattern.", True),
