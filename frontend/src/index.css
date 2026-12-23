@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-page: #eef1f5;
+  --color-panel: #ffffff;
+  --color-ink: #14202e;
+  --color-soft: #55647a;
+  --color-line: #d8dfe8;
+  --color-accent: #2447c5;
+  --color-high: #b42a16;
+  --color-caution: #8f5a00;
+  --color-low: #18694a;
+  --color-mark: #ffe27a;
+}
+
+@layer base {
+  body { @apply bg-page font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  a { color: var(--color-accent); }
+}
+
+@layer components {
+  .wide { font-stretch: 112%; }
+  .btn { @apply inline-flex items-center justify-center rounded-md bg-accent px-4 py-2.5 font-semibold text-white transition-colors hover:bg-[#1b389f] disabled:opacity-55; }
+  .btn-quiet { @apply inline-flex items-center justify-center rounded-md border border-line bg-panel px-3.5 py-2 font-medium text-ink transition-colors hover:border-soft disabled:opacity-55; }
+  .input { @apply w-full rounded-md border border-[#b9c4d2] bg-white px-3 py-2.5 text-ink placeholder:text-[#76849a]; }
+  /* The product's signature: evidence is highlighted inside the posting itself */
+  mark.ev { @apply rounded-[3px] px-0.5 text-ink; background: var(--color-mark); }
+  mark.ev.on { background: #ffc93a; box-shadow: 0 0 0 2px var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

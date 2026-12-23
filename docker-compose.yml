@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shield
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-locally}
+      POSTGRES_DB: shield
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shield"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://shield:${DB_PASSWORD:-change-me-locally}@db:5432/shield
+    volumes: [data:/data]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  pg:
+  data:
