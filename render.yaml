@@ -1,0 +1,14 @@
+# One-click deploy on Render's free plan: Render dashboard > New > Blueprint > pick this repo.
+# The free instance sleeps after 15 minutes without visits and wakes in about a minute.
+# Data lives in SQLite on the instance's temporary disk, so it resets when the instance restarts.
+services:
+  - type: web
+    name: ai-jobshield
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
