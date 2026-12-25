@@ -1,5 +1,7 @@
 # AI JobShield
 
+**Live demo:** https://ai-jobshield-kzuo.onrender.com (free hosting, so the first visit can take about a minute to wake up. Choose Try the demo account.)
+
 Checks job posts for scam signs, marks the evidence inside the text, and links posts that reuse the same phone, email, website or payment ID.
 
 **Why the network matters:** in a simulation of 1,000 postings with 8 planted scam rings, wording alone caught 69.9% of scams. Adding shared contact details raised that to 93.5%, with no honest post wrongly marked high risk. The data is invented, so this shows the method works. It is not real-world accuracy.
